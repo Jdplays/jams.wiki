@@ -1,0 +1,114 @@
+This guide will explain how to deploy JAMS locally for development purposes
+
+## Deploy a DB
+First you need to deploy a DB. I will use and recommend PostgreSQL. You can deploy this however you want to, but i will be using docker to have it easily destroyed and recreated. If using docker, you can use this compose file:
+
+```yaml
+services:
+    jams-dev-db:
+        image: postgres:13
+        container_name: jams-dev-db
+        ports:
+          - 5432:5432
+        environment:
+          POSTGRES_USER: jams
+          POSTGRES_PASSWORD: jams
+          POSTGRES_DB: jams-main
+        volumes:
+          - /path/to/db:/var/lib/postgresql/data
+```
+The only thing you need to change is `/path/to/db`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as jams as this is only for development. But these should be changed in production.
+
+## Prepare the app code
+There is one part of code that needs slightly changed to allow you to locally run JAMS in your code editor.
+
+You just need to update the Database URI in `__init__.py`. This is the line that needs updated:
+```python
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://jams:jams@jams-db:5432/jams-main')
+```
+Just the host name in the url needs changed. By default it will be `jams-db`. This needs changed to the host name of where the DB you deployed in the previous step is hosted. So if you deployed in on your local machine, this just needs updated to `127.0.0.1`. This would make the line look like this now:
+```python
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://jams:jams@127.0.0.1:5432/jams-main')
+```
+
+## Prepare your environment
+If you haven't done already, create a python virtual environment with:
+```bash
+python3 -m venv venv
+```
+Then open it with:
+**MacOS/Linux**
+```bash
+source venv/bin/activate
+```
+
+**Windows**
+```bash
+.\venv\scripts\activate
+```
+
+
+## Prepare the DB
+Before you can run the app, you have to prepare the database and setup migrations.
+
+**NOTE: Make sure the DB is fully up and running before doing this step. The logs should say something along the lines of "database is ready to accept connections"**
+
+First we will initialise the database with all the tables and get it ready for its first "migration"
+Run the following command:
+```bash
+flask db init
+```
+
+Next we will create the first migration. This will be important for later.
+```bash
+flask db migrate -m "Initial Migration"
+```
+The text at the end can be anything, but since this is the initial migration, ill make it that.
+
+Then upgrade the DB with this migration:
+```bash
+flask db upgrade
+```
+
+At this point, the DB should be initialised and ready for use by our app. But before running the app, We will seed the database and add a few default entries like users. To do this, we need to run a few python commands inside flask.
+
+First we need to open the flask shell:
+```bash
+flask shell
+```
+This will open a shell inside flask where we can write line by line a short python program. Make sure to type each line correctly before hitting enter and going to the next line.
+
+```bash
+>>>> from app import create_app, seed_database
+>>>> app = create_app()
+>>>> seed_database(app)
+```
+
+Once that is done, you can exit the flask shell with `>>>> quit()`
+
+## Run the application
+At this point, the database should be stood up, initialised, migrated and seeded with some default values. Now the only thing left to do is run the app. To do this, you can simply run:
+
+**MacOS/Linux:**
+```bash
+./app.py
+```
+
+**Windows:**
+```bash
+.\app.py
+```
+
+That should load up the app and you should be able to access it at `127.0.0.1:5000`
+
+
+## Updating Database tables
+If during your development you need to update the database to add new tables or columns and you don't want to destroy and rebuild the database, you can use the migration tool we set up earlier in this guide.
+
+Once all your code changes are done and saved, you can run these commands:
+```bash
+flask db migrate -m "migration message"
+flask db upgrade
+```
+
+As long as your code is valid, this should update the DB with your new tables/columns.
