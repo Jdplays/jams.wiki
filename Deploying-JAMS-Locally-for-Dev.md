@@ -79,9 +79,9 @@ flask shell
 This will open a shell inside flask where we can write line by line a short python program. Make sure to type each line correctly before hitting enter and going to the next line.
 
 ```bash
->>>> from app import create_app, seed_database
->>>> app = create_app()
->>>> seed_database(app)
+from jams import create_app, seed_database
+app = create_app()
+seed_database(app)
 ```
 
 Once that is done, you can exit the flask shell with `>>>> quit()`
