@@ -17,6 +17,7 @@ The event model will be used as an example for this.
 | Call an operation on an event (like archive)            | `/events/<ID>/archive`     | `POST`   |
 | Edit a specific part of an event that requires data     | `/events/<ID>/set_session` | `PATCH`  |
 | Delete event (Some models have this, some have archive) | `/events/<ID>`             | `DELETE` |
+
 Editing is done via a `PATCH` method. This is done to allow you to send any part of the object you are wishing to update. So if you only need to update the description, that's what you send. But if you are updating every attribute of the object, you can send it all and it will all get updated.
 
 Finally calling an operation, this will depend on the model you are updating and what operations it offers. Technically it could be `POST` or `PATCH`. But semantically `POST` is more appropriate for non-idempotent actions like for example archiving.
