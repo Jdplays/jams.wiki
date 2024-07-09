@@ -536,7 +536,7 @@ Adds a new location to an event based on event id. You need to pass location id 
 
 - **Endpoint:** `/backend/events/<ID>/locations`
 - **Method:** `POST`
-- **Inputs:** The id of the location you wish to add to the event. See below for this
+- **Inputs:** The id of the location you wish to add to the event and the order number that location should be. See below for this
 - **Outputs:** A JSON object containing a message and the event location object in the following format:
 ```
 {
@@ -552,7 +552,8 @@ POST https://jams.example.com/backend/events/1/locations
 
 ```
 {
-	'location_id': 1
+	'location_id': 1,
+	'order': 4
 }
 ```
 
@@ -676,6 +677,7 @@ id,
 event_id,
 event_location_id,
 event_timeslot_id,
+has_workshop,
 active
 ```
 
@@ -705,6 +707,51 @@ Gets the specified session based on session id
 **Example**
 ``` http
 GET https://jams.example.com/backend/sessions/1
+```
+
+
+### Add Workshop to Session
+Adds a workshop to a session based on session id. You need to pass workshop id as shown below. It will return the new session workshop in JSON.
+
+- **Endpoint:** `/backend/sessions/<ID>/workshop`
+- **Method:** `POST`
+- **Inputs:** The id of the workshop you wish to add to the session. See below for this
+- **Outputs:** A JSON object containing a message and the session workshop object in the following format:
+```
+{
+	'message': 'message',
+	'session_workshop': session_workshop_obj
+}
+```
+
+**Example**
+``` http
+POST https://jams.example.com/backend/sessions/1/workshop
+```
+
+```
+{
+	'workshop_id': 1
+}
+```
+
+
+### Remove Workshop  Session
+Removes a workshop from a session based on session id.
+
+- **Endpoint:** `/backend/sessions/<ID>/workshop`
+- **Method:** `DELETE`
+- **Inputs:** None
+- **Outputs:** A JSON object containing a message in the following format:
+```
+{
+	'message': 'message'
+}
+```
+
+**Example**
+``` http
+DELETE https://jams.example.com/backend/sessions/1/workshop
 ```
 
 
@@ -875,61 +922,6 @@ An operation that will activate a specified workshop based on the workshop id
 ``` http
 POST https://jams.example.com/backend/workshops/1/activate
 ```
-
-
-## Session Workshop
-**Note:** All session workshop endpoints require the `Admin` role to be called
-Here are the fields that the backend endpoints can interact with for the session workshop model. This will be referenced in the following endpoints:
-```
-id,
-session_id,
-workshop_id
-```
-
-### Add Workshop to Session
-Adds a workshop to a session based on session id. You need to pass workshop id as shown below. It will return the new session workshop in JSON.
-
-- **Endpoint:** `/backend/sessions/<ID>/workshop`
-- **Method:** `POST`
-- **Inputs:** The id of the workshop you wish to add to the session. See below for this
-- **Outputs:** A JSON object containing a message and the session workshop object in the following format:
-```
-{
-	'message': 'message',
-	'session_workshop': session_workshop_obj
-}
-```
-
-**Example**
-``` http
-POST https://jams.example.com/backend/sessions/1/workshop
-```
-
-```
-{
-	'workshop_id': 1
-}
-```
-
-
-### Remove Workshop  Session
-Removes a workshop from a session based on session id.
-
-- **Endpoint:** `/backend/sessions/<ID>/workshop`
-- **Method:** `DELETE`
-- **Inputs:** None
-- **Outputs:** A JSON object containing a message in the following format:
-```
-{
-	'message': 'message'
-}
-```
-
-**Example**
-``` http
-DELETE https://jams.example.com/backend/sessions/1/workshop
-```
-
 
 ## Location
 **Note:** All location endpoints require the `Volunteer` role to be called
@@ -1234,3 +1226,5 @@ An operation that will activate a specified timeslot based on the timeslot id
 ``` http
 POST https://jams.example.com/backend/timeslots/1/activate
 ```
+
+
