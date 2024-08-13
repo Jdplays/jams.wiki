@@ -106,7 +106,7 @@ app = create_app()
 seed_database(app)
 ```
 
-Once that is done, you can exit the flask shell with `>>>> quit()`
+Once that is done, you can exit the flask shell with `quit()`
 
 ## Run the application
 At this point, the database should be stood up, initialised, migrated and seeded with some default values. Now the only thing left to do is run the app. To do this, you can simply run:
