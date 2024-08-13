@@ -1,7 +1,7 @@
 
 This guide will explain how to deploy JAMS locally for development purposes
 
-## Deploy a DB
+## Deploy a DB and S3 Bucket
 First you need to deploy a DB. I will use and recommend PostgreSQL. You can deploy this however you want to, but i will be using docker to have it easily destroyed and recreated. If using docker, you can use this compose file:
 
 ```yaml
@@ -34,6 +34,11 @@ services:
 The only thing you need to change is `/path/to/db`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as jams as this is only for development. But these should be changed in production.
 
 ## Add the DB and Bucket to a .env file
+For the next steps, you need to go into the project directory in your terminal. This can be via the system terminal or your IDE's terminal.
+```bash
+cd /path/to/project
+```
+
 In order to locally run JAMS in your code editor, you need to define the endpoints of your DB and local S3 bucket.
 
 You just need to add a `.env` file in the root of the project (same directory that `entrypoint.sh` is in).
@@ -57,6 +62,11 @@ source venv/bin/activate
 **Windows**
 ```bash
 .\venv\scripts\activate
+```
+
+Then you need to install the python libraries from the requirements.txt file. Run:
+```bash
+pip install -r requirements.txt
 ```
 
 
