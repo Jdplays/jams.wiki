@@ -18,18 +18,18 @@ services:
     volumes:
       - /path/to/db:/var/lib/postgresql/data
   jams-dev-minio:
-    image: "minio/minio:latest"
-    container_name: jams-dev-minio
-    restart: unless-stopped
-    command: minio server /mnt/data --console-address ":9001"
-    ports:
-      - 9000:9000
-      - 9001:9001
-    environment:
-      - MINIO_ROOT_USER=jams
-      - MINIO_ROOT_PASSWORD=JamsMinioPassword
-    volumes:
-      - /path/to/minio_data:/mnt/data
+    image: "minio/minio:latest"
+    container_name: jams-dev-minio
+    restart: unless-stopped
+    command: minio server /mnt/data --console-address ":9001"
+    ports:
+     - 9000:9000
+      - 9001:9001
+    environment:
+      - MINIO_ROOT_USER=jams
+      - MINIO_ROOT_PASSWORD=JamsMinioPassword
+    volumes:
+     - /path/to/minio_data:/mnt/data
 ```
 The only thing you need to change is `/path/to/db`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as jams as this is only for development. But these should be changed in production.
 
