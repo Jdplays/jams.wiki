@@ -1,3 +1,4 @@
+
 This guide will explain how to deploy JAMS locally for development purposes
 
 ## Deploy a DB
@@ -5,30 +6,41 @@ First you need to deploy a DB. I will use and recommend PostgreSQL. You can depl
 
 ```yaml
 services:
-    jams-dev-db:
-        image: postgres:13
-        container_name: jams-dev-db
-        ports:
-          - 5432:5432
-        environment:
-          POSTGRES_USER: jams
-          POSTGRES_PASSWORD: jams
-          POSTGRES_DB: jams-main
-        volumes:
-          - /path/to/db:/var/lib/postgresql/data
+  jams-dev-db:
+    image: postgres:13
+    container_name: jams-dev-db
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: jams
+      POSTGRES_PASSWORD: jams
+      POSTGRES_DB: jams-main
+    volumes:
+      - /path/to/db:/var/lib/postgresql/data
+  jams-dev-minio:
+    image: "minio/minio:latest"
+    container_name: jams-dev-minio
+    restart: unless-stopped
+    command: minio server /mnt/data --console-address ":9001"
+    ports:
+      - 9000:9000
+      - 9001:9001
+    environment:
+      - MINIO_ROOT_USER=jams
+      - MINIO_ROOT_PASSWORD=JamsMinioPassword
+    volumes:
+      - /path/to/minio_data:/mnt/data
 ```
 The only thing you need to change is `/path/to/db`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as jams as this is only for development. But these should be changed in production.
 
-## Prepare the app code
-There is one part of code that needs slightly changed to allow you to locally run JAMS in your code editor.
+## Add the DB and Bucket to a .env file
+In order to locally run JAMS in your code editor, you need to define the endpoints of your DB and local S3 bucket.
 
-You just need to update the Database URI in `__init__.py`. This is the line that needs updated:
-```python
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://jams:jams@jams-db:5432/jams-main')
-```
-Just the host name in the url needs changed. By default it will be `jams-db`. This needs changed to the host name of where the DB you deployed in the previous step is hosted. So if you deployed in on your local machine, this just needs updated to `127.0.0.1`. This would make the line look like this now:
-```python
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://jams:jams@127.0.0.1:5432/jams-main')
+You just need to add a `.env` file in the root of the project (same directory that `entrypoint.sh` is in).
+You only need to add DATABASE_URL and MINIO_ENDPOINT. By default in the code, they are `jams-db` and `jams-minio` respectively. This is because it can use the docker network to communicate. This needs changed to the host name of where the DB and MinIO server you deployed in the previous step is hosted. So if you deployed in on your local machine, you just need to use `127.0.0.1` as your hostname. The DB has a few extra bits in its path, but you only need to worry about the hostname. In this example, i will use `127.0.0.1`:
+```env
+DATABASE_URL=postgresql://jams:jams@127.0.0.1:5432/jams-main
+MINIO_ENDPOINT=127.0.0.1:9000
 ```
 
 ## Prepare your environment
