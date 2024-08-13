@@ -31,7 +31,7 @@ services:
     volumes:
      - /path/to/minio_data:/mnt/data
 ```
-The only thing you need to change is `/path/to/db`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as jams as this is only for development. But these should be changed in production.
+The only thing you need to change is `/path/to/db` and `path/to/minio_data`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as they are as this is only for development. But these should be changed in production.
 
 ## Add the DB and Bucket to a .env file
 For the next steps, you need to go into the project directory in your terminal. This can be via the system terminal or your IDE's terminal.
