@@ -27,7 +27,7 @@ services:
       - 9001:9001
     environment:
       - MINIO_ROOT_USER=jams
-      - MINIO_ROOT_PASSWORD=JamsMinioPassword
+      - MINIO_ROOT_PASSWORD=jamsminiopassword
     volumes:
      - /path/to/minio_data:/mnt/data
 ```
