@@ -133,4 +133,19 @@ flask db migrate -m "migration message"
 flask db upgrade
 ```
 
+Then to re-seed the DB, open the flask shell
+
+```bash
+flask shell
+```
+This will open a shell inside flask where we can write line by line a short python program. Make sure to type each line correctly before hitting enter and going to the next line.
+
+```bash
+from jams import create_app, seed_database
+app = create_app()
+seed_database(app)
+```
+
+Once that is done, you can exit the flask shell with `quit()`
+
 As long as your code is valid, this should update the DB with your new tables/columns.
