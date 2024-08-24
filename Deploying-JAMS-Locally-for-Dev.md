@@ -49,6 +49,8 @@ MINIO_ENDPOINT=127.0.0.1:9000
 ```
 
 ## Prepare your environment
+
+**Install Python packages**
 If you haven't done already, create a python virtual environment with:
 ```bash
 python3 -m venv venv
@@ -67,6 +69,15 @@ source venv/bin/activate
 Then you need to install the python libraries from the requirements.txt file. Run:
 ```bash
 pip install -r requirements.txt
+```
+
+**Install NodeJS packages**
+First make sure you have NodeJS and NPM installed on your machine. You can follow this:
+https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
+
+Once you have NodeJs and NPM installed, you can install the packages, using the following command:
+```bash
+npm i
 ```
 
 
@@ -108,8 +119,21 @@ seed_database(app)
 
 Once that is done, you can exit the flask shell with `quit()`
 
+## Compile the applications Typescript files into JavaScript for web
+This project uses typescript to write the frontend for type safety. However we browsers expect JavaScript. Before you can run the application, you have to compile the TypeScript into JavaScript.
+
+To do this, run the following command:
+```bash
+npm run build
+```
+
+This will build the TS files into JS files and create mapping files so you can debug in the browser. This command will also sit open and watch for changes and then build them. So when you save a file, it will automatically build the changes for you.
+
 ## Run the application
-At this point, the database should be stood up, initialised, migrated and seeded with some default values. Now the only thing left to do is run the app. To do this, you can simply run:
+At this point, the database should be stood up, initialised, migrated, seeded with some default values and the Typescript converted to JavaScript. Now the only thing left to do is run the app.
+
+First I would suggest to open another terminal tab so your Typescript build command can continue to be watching.
+To start the app, you can simply run:
 
 **MacOS/Linux:**
 ```bash
