@@ -9,6 +9,7 @@ services:
   jams-dev-db:
     image: postgres:13
     container_name: jams-dev-db
+    restart: unless-stopped
     ports:
       - 5432:5432
     environment:
