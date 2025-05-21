@@ -38,15 +38,13 @@ services:
       - MINIO_ROOT_PASSWORD=jamsminiopassword
     volumes:
      - /path/to/minio_data:/mnt/data
-   jams-dev-redis:
+  jams-dev-redis:
     image: redis:8
     container_name: jams-qa-redis
     restart: unless-stopped
     command: ["redis-server", "--requirepass", "jamsredispassword"]
     ports:
       - "6379:6379"
-    networks:
-    - proxy
 ```
 
 The only thing you need to change is `/path/to/db` and `path/to/minio_data`. This will be somewhere on your filesystem to allow the db data to be persistently stored. Username and password are fine to stay as they are as this is only for development. But these should be changed in production.
